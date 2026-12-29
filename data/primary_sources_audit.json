@@ -1,0 +1,214 @@
+{
+  "audit_date_utc": "2026-12-29",
+  "zero_redistributed_pdfs_or_tex": true,
+  "sources": [
+    {
+      "id": "arXiv:2606.10060",
+      "citation": "A. Rivero (2026), New sum rules of the Koide type, Phys. Lett. B 877, 140510",
+      "url": "https://arxiv.org/abs/2606.10060",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Core problem source; read full PLBfinal.tex source (inverse Koide ratio, 280 TeV SMDR, Eq. 7 Galois branch, V.->K. Hinze typo)."
+    },
+    {
+      "id": "arXiv:2407.17281",
+      "citation": "G. Cacciapaglia, F. Sannino (2024), Charting Standard Model Duality and its Signatures",
+      "url": "https://arxiv.org/abs/2407.17281",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Read full letter.tex (Table II QCD dual, Eqs. 16-17 multi-Higgs decoupling M^-2, Lambda_D ~ 1e11 GeV)."
+    },
+    {
+      "id": "arXiv:2407.05397",
+      "citation": "A. Rivero (2024), An interpretation of scalars in SO(32), Eur. Phys. J. C 84, 1058",
+      "url": "https://arxiv.org/abs/2407.05397",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Read main.tex (496 branching, Q=+4/3 exotic, Turtles/Elephants Diophantine system, Tables 1-2, line 116 3bar typo)."
+    },
+    {
+      "id": "arXiv:2510.01312",
+      "citation": "S. Antusch, K. Hinze, S. Saad (2025), Updated Running Quark and Lepton Parameters at Various Scales",
+      "url": "https://arxiv.org/abs/2510.01312",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Read main.tex SM/MSSM tables (90% CL -> 1sigma note, Table MS/DR 2024, GUT 3/10 TeV benchmark comparisons)."
+    },
+    {
+      "id": "hep-th/9411149",
+      "citation": "N. Seiberg (1994), Electric-Magnetic Duality in Supersymmetric Non-Abelian Gauge Theories",
+      "url": "https://arxiv.org/abs/hep-th/9411149",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Verified abstract & exact N=1 SQCD Seiberg duality anomaly matching and meson superpotential."
+    },
+    {
+      "id": "hep-ph/9701390",
+      "citation": "T. van Ritbergen, J.A.M. Vermaseren, S.A. Larin (1997), The four-loop beta-function in QCD",
+      "url": "https://arxiv.org/abs/hep-ph/9701390",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Read main.tex; exact 4-loop beta_3 formula used verbatim in T4 & C++17."
+    },
+    {
+      "id": "hep-ph/9703278",
+      "citation": "K.G. Chetyrkin (1997), Quark Mass Anomalous Dimension to alpha_s**4",
+      "url": "https://arxiv.org/abs/hep-ph/9703278",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Read gm4v2.tex; exact 4-loop gamma_0..gamma_3 (N=3) used verbatim in T4 & C++17."
+    },
+    {
+      "id": "hep-ph/0004189",
+      "citation": "K.G. Chetyrkin, J.H. Kuhn, M. Steinhauser (2000), RunDec",
+      "url": "https://arxiv.org/abs/hep-ph/0004189",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Read RunDec TeX; exact 2-loop zeta_m (89/432) and zeta_g^2 (11/72) threshold decoupling verified verbatim."
+    },
+    {
+      "id": "arXiv:1307.3536",
+      "citation": "D. Buttazzo et al. (2013), Investigating the near-criticality of the Higgs boson",
+      "url": "https://arxiv.org/abs/1307.3536",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Read artv2.tex Appendix A; exact 2-loop SM RGEs + 4-loop pure QCD g3 term (-2472.28) verified verbatim."
+    },
+    {
+      "id": "hep-ph/9311340",
+      "citation": "S.P. Martin, M.T. Vaughn (1994), Two-Loop RGEs for Soft Supersymmetry-Breaking Couplings",
+      "url": "https://arxiv.org/abs/hep-ph/9311340",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Read main.tex; exact 2-loop MSSM gauge & Yukawa beta functions (mssmbetag, mssmbetayu/d/e) verified verbatim."
+    },
+    {
+      "id": "PDG2026:Q001",
+      "citation": "Particle Data Group (2026), d-quark mass summary API",
+      "url": "https://pdgapi.lbl.gov/summaries/Q001",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Fetched live JSON (edition 2026): m_d(2 GeV) = 4.70 +- 0.07 MeV (90% CL)."
+    },
+    {
+      "id": "PDG2026:Q003",
+      "citation": "Particle Data Group (2026), s-quark mass summary API",
+      "url": "https://pdgapi.lbl.gov/summaries/Q003",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Fetched live JSON (edition 2026): m_s(2 GeV) = 92.9 +- 0.7 MeV (90% CL)."
+    },
+    {
+      "id": "PDG2026:Q005",
+      "citation": "Particle Data Group (2026), b-quark mass summary API",
+      "url": "https://pdgapi.lbl.gov/summaries/Q005",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Fetched live JSON (edition 2026): m_b(m_b) = 4.186 +- 0.006 GeV (90% CL), Q005A00 m_b/m_s = 53.88 +- 0.12."
+    },
+    {
+      "id": "PDG2026:Q007",
+      "citation": "Particle Data Group (2026), t-quark mass summary API",
+      "url": "https://pdgapi.lbl.gov/summaries/Q007",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Fetched live JSON (edition 2026): M_t = 172.60 +- 0.27 GeV (direct), m_t(m_t) = 162.5 +2.1/-1.5 GeV."
+    },
+    {
+      "id": "PDG2026:S003",
+      "citation": "Particle Data Group (2026), electron mass summary API",
+      "url": "https://pdgapi.lbl.gov/summaries/S003",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Fetched live JSON (edition 2026): m_e = 0.51099895069(16) MeV."
+    },
+    {
+      "id": "PDG2026:S004",
+      "citation": "Particle Data Group (2026), muon mass summary API",
+      "url": "https://pdgapi.lbl.gov/summaries/S004",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Fetched live JSON (edition 2026): m_mu = 105.6583755(23) MeV."
+    },
+    {
+      "id": "PDG2026:S035",
+      "citation": "Particle Data Group (2026), tau mass summary API",
+      "url": "https://pdgapi.lbl.gov/summaries/S035",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Fetched live JSON (edition 2026): m_tau = 1776.932 +- 0.086 MeV."
+    },
+    {
+      "id": "PDG2026:S044",
+      "citation": "Particle Data Group (2026), Z boson mass summary API",
+      "url": "https://pdgapi.lbl.gov/summaries/S044",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Fetched live JSON (edition 2026): M_Z = 91.1879 +- 0.0020 GeV."
+    },
+    {
+      "id": "PDG2026:S126",
+      "citation": "Particle Data Group (2026), Higgs boson mass summary API",
+      "url": "https://pdgapi.lbl.gov/summaries/S126",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Fetched live JSON (edition 2026): M_H = 125.13 +- 0.11 GeV."
+    },
+    {
+      "id": "arXiv:1101.5525",
+      "citation": "W. Rodejohann, H. Zhang (2011), Extended Empirical Fermion Mass Relation",
+      "url": "https://arxiv.org/abs/1101.5525",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Verified title & authors on arXiv."
+    },
+    {
+      "id": "arXiv:1101.1522",
+      "citation": "M. Mojaza, M. Nardecchia, C. Pica, F. Sannino (2011), Dual of QCD with One Adjoint Fermion",
+      "url": "https://arxiv.org/abs/1101.1522",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Verified title & authors on arXiv."
+    },
+    {
+      "id": "arXiv:1102.5100",
+      "citation": "F. Sannino (2011), The Standard Model is Natural as Magnetic Gauge Theory",
+      "url": "https://arxiv.org/abs/1102.5100",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Verified title & authors on arXiv."
+    },
+    {
+      "id": "arXiv:1105.1510",
+      "citation": "O. Antipin, M. Mojaza, C. Pica, F. Sannino (2011), Magnetic Fixed Points and Emergent Supersymmetry",
+      "url": "https://arxiv.org/abs/1105.1510",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Verified title & authors on arXiv."
+    },
+    {
+      "id": "hep-ph/0506247",
+      "citation": "Y. Koide (2005), Challenge to the Mystery of the Charged Lepton Mass Formula",
+      "url": "https://arxiv.org/abs/hep-ph/0506247",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Verified title & author on arXiv."
+    },
+    {
+      "id": "arXiv:0812.2090",
+      "citation": "Y. Sumino (2008), Family Gauge Symmetry and Koide's Mass Formula",
+      "url": "https://arxiv.org/abs/0812.2090",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Verified title & author on arXiv."
+    },
+    {
+      "id": "arXiv:0903.3640",
+      "citation": "Y. Sumino (2009), Family Gauge Symmetry as an Origin of Koide's Mass Formula and Charged Lepton Spectrum",
+      "url": "https://arxiv.org/abs/0903.3640",
+      "http_status": 200,
+      "opened_and_audited": true,
+      "notes": "Verified title & author on arXiv."
+    }
+  ]
+}

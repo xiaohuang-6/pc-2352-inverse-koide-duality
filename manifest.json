@@ -1,0 +1,98 @@
+{
+  "files": {
+    "LICENSE": {
+      "sha256": "432c4c9fa9fe874571ffbfb63da0cc8ad01ecbac6d56709bebd12eed1ffd27c9",
+      "size_bytes": 991
+    },
+    "README.md": {
+      "sha256": "4402b80ec75e874f6ff9ebb1aede6e60926c1e56f899d8e5a25c5cfc9222fe80",
+      "size_bytes": 15931
+    },
+    "check_output.txt": {
+      "sha256": "d24cda9b912585e6fb2bbf193be9d6ced4b09178975dac7f98ea46678817d763",
+      "size_bytes": 70
+    },
+    "data/cpp_crosscheck.json": {
+      "sha256": "5ed56c36de2a07689772d252351d5fe6a5149366d8e5489ed47fe93b6a13dffa",
+      "size_bytes": 920
+    },
+    "data/primary_sources_audit.json": {
+      "sha256": "35f26241e10cfd6e6049486d85b56cf068d76314ad1777313834a2ce862299d1",
+      "size_bytes": 8913
+    },
+    "data/results_t1.json": {
+      "sha256": "04386d60350f62e98ec7edb63a70365d703bf12325258283ae337faef59b6c38",
+      "size_bytes": 5273
+    },
+    "data/results_t2.json": {
+      "sha256": "0553c0d73d48e7bb4a6b75f380f6694713376d0cdaf4a7bf11b723128733293c",
+      "size_bytes": 6615
+    },
+    "data/results_t3.json": {
+      "sha256": "757786fdf93d44adae850fc344064eef5f59989faf2024405e0369cb64306677",
+      "size_bytes": 5290
+    },
+    "data/results_t4.json": {
+      "sha256": "37a342b68a0423eca38e2fde0cbf26176ff5da55f68110e101247f99a3bbf836",
+      "size_bytes": 15425
+    },
+    "data/results_t5.json": {
+      "sha256": "e2ac95ca7653aa65d327196687e1e646078a5d565fa57378f64073125985ed79",
+      "size_bytes": 7613
+    },
+    "log.md": {
+      "sha256": "8b14dd9735edb354e6d58e16b9aa863cded193448004c5751bed6bffe27f3f31",
+      "size_bytes": 3570
+    },
+    "src/audit.py": {
+      "sha256": "ebeba034d7640493c07e1840120ce09b729a700ca64e41fb60eebbf1487e7278",
+      "size_bytes": 9844
+    },
+    "src/crosscheck.cpp": {
+      "sha256": "c690a028ba7462f0449afcb5786b6cc2b316e7d38982e764213021a35aefd243",
+      "size_bytes": 22702
+    },
+    "src/export_trace.py": {
+      "sha256": "e601ffc906815a227903df25b58a70bfa0237d2d3b22d4b76b8adf2141d957ef",
+      "size_bytes": 6117
+    },
+    "src/tamper_tests.py": {
+      "sha256": "1be359e5bf907a8bfb22ef8a97bb052963cbb6773aa82111164d4e73c9d4eff7",
+      "size_bytes": 6326
+    },
+    "src/theorem1_geometry_pdg2026.py": {
+      "sha256": "0b5c5be21ab182441935279fd562d2f37f60a5fd3d2e65f64e8cba644e76a46a",
+      "size_bytes": 25596
+    },
+    "src/theorem2_seiberg_duality.py": {
+      "sha256": "b4136491b3e5239f72c2d22d67b73534a4e8318d11849c0784284fec65a8845a",
+      "size_bytes": 23013
+    },
+    "src/theorem3_multi_higgs_seesaw.py": {
+      "sha256": "88fbef735da13157c8cd6594d64eeb8a38a7218ea174c4a34ebe1ccc549d47cf",
+      "size_bytes": 18597
+    },
+    "src/theorem4_rg_sign_reversal.py": {
+      "sha256": "a62e4818989da32bb963497ddfcc876a77d59aeba6af2fe4067288a77e3512b6",
+      "size_bytes": 35390
+    },
+    "src/theorem5_so32_potential_cw.py": {
+      "sha256": "2aaba02874e0729211e0e543242cee3b253ec73ae6b6120d5f805236e6ce985d",
+      "size_bytes": 20930
+    },
+    "trace/events.jsonl": {
+      "sha256": "ed10583ad1d031349cc8e4c5d40ee3eafc5bef845af7208b14d58fb84d3d18a7",
+      "size_bytes": 351133
+    },
+    "verify.py": {
+      "sha256": "d8efc9b58249b0715bcb1da6733edd631651b444766211406b522eb4fcb7a7c4",
+      "size_bytes": 2690
+    },
+    "verify.sh": {
+      "sha256": "acc7ee239c1c658a25dccad4211f466cf6b441743fb600c2fb0664d1a34cb652",
+      "size_bytes": 1065
+    }
+  },
+  "problem": "PC-2352",
+  "schema": "pc-manifest/1"
+}

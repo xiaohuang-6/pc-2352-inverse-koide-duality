@@ -1,0 +1,231 @@
+{
+  "coleman_weinberg_phase": {
+    "boson_10p86_is_local_min": false,
+    "d2V_boson_at_10p86deg": -0.9006245078585745,
+    "d2V_fermion_at_10p86deg": 0.9006245078585745,
+    "dp4_dtheta": "4*sqrt(2)*((sqrt(2)*sin(theta + pi/6) - 1)**3*cos(theta + pi/6) - (sqrt(2)*cos(theta) + 1)**3*sin(theta) - (sqrt(2)*cos(theta + pi/3) - 1)**3*sin(theta + pi/3))",
+    "fermion_10p86_is_global_min": true,
+    "fermion_10p86_is_local_min": true,
+    "fermion_interior_window_mu_over_Lam": [
+      "1.5795194",
+      "1.5889507"
+    ],
+    "fundamental_domain_deg": "[0, 15)",
+    "p4_of_theta": "(sqrt(2)*sin(theta + pi/6) - 1)**4 + (sqrt(2)*cos(theta) + 1)**4 + (sqrt(2)*cos(theta + pi/3) - 1)**4",
+    "scans": {
+      "boson_heavy_Higgs_plus": {
+        "mu_over_Lam=0.5": {
+          "max_V": 55.9810479643025,
+          "max_theta_deg": 0.0,
+          "min_V": 50.249148704997864,
+          "min_theta_deg": 14.99994270422049
+        },
+        "mu_over_Lam=1.0": {
+          "max_V": 8.867444034122721,
+          "max_theta_deg": 0.0,
+          "min_V": 6.580851376460243,
+          "min_theta_deg": 14.99994270422049
+        },
+        "mu_over_Lam=10.0": {
+          "max_V": -138.48209237510363,
+          "max_theta_deg": 14.99994270422049,
+          "min_V": -147.64056051293713,
+          "min_theta_deg": 0.0
+        },
+        "mu_over_Lam=100.0": {
+          "max_V": -283.5450361266675,
+          "max_theta_deg": 14.99994270422049,
+          "min_V": -304.148565059997,
+          "min_theta_deg": 0.0
+        },
+        "mu_over_Lam=2.0": {
+          "max_V": -37.08744595207738,
+          "max_theta_deg": 14.99994270422049,
+          "min_V": -38.24615989605706,
+          "min_theta_deg": 0.0
+        }
+      },
+      "fermion_heavy_Dirac_minus": {
+        "mu_over_Lam=0.5": {
+          "max_V": -50.249148704997864,
+          "max_theta_deg": 14.99994270422049,
+          "min_V": -55.9810479643025,
+          "min_theta_deg": 0.0
+        },
+        "mu_over_Lam=1.0": {
+          "max_V": -6.580851376460243,
+          "max_theta_deg": 14.99994270422049,
+          "min_V": -8.867444034122721,
+          "min_theta_deg": 0.0
+        },
+        "mu_over_Lam=10.0": {
+          "max_V": 147.64056051293713,
+          "max_theta_deg": 0.0,
+          "min_V": 138.48209237510363,
+          "min_theta_deg": 14.99994270422049
+        },
+        "mu_over_Lam=100.0": {
+          "max_V": 304.148565059997,
+          "max_theta_deg": 0.0,
+          "min_V": 283.5450361266675,
+          "min_theta_deg": 14.99994270422049
+        },
+        "mu_over_Lam=2.0": {
+          "max_V": 38.24615989605706,
+          "max_theta_deg": 0.0,
+          "min_V": 37.08744595207738,
+          "min_theta_deg": 14.99994270422049
+        }
+      }
+    },
+    "stationary_mu_over_Lam_for_theta_10p86deg": "1.584419311",
+    "stationary_mu_over_Lam_for_theta_e_12p73deg": "1.586274976",
+    "stationary_mu_over_Lam_for_theta_sd_9p30deg": "1.583103248",
+    "summary": "Crucial fermion-vs-boson dichotomy: for a heavy vector-like Dirac quark triplet (as in the Theorem 3 inverse seesaw), V_CW^ferm(theta) has a UNIQUE GLOBAL MINIMUM in the interior (0, 15 deg) whenever mu/Lambda_F lies in the O(1) window above; at mu/Lambda_F = 1.5844, the unique global minimum sits exactly at theta_d^inv = 10.86 deg (equivalently fixing a finite tree-level cubic coupling kappa_3 Tr(Phi^3) at mu=Lambda_F). Conversely, pure bosonic heavy Higgs doublets flip the sign, making interior points global maxima that drive theta to a degenerate (0 deg) or massless (15 deg) boundary.",
+    "v_cw_ferm_at_10p86_and_mu_crit": 22.409652108277466,
+    "v_cw_ferm_min_on_grid": 22.40965213749237
+  },
+  "so32_rivero_2024_audit": {
+    "branching_dim_sum": 496,
+    "charges_verified": {
+      "(1,15,3b)_d_squarks_(3,2)": "1/3",
+      "(1,15,3b)_exotic_(1,3)": "4/3",
+      "(1,15,3b)_u_squarks_(6,1)": "-2/3",
+      "(1,15b,3)_dbar_(3,2)": "-1/3",
+      "(1,15b,3)_exotic_bar_(1,3)": "-4/3",
+      "(1,15b,3)_ubar_(6,1)": "2/3",
+      "(1,24,1)_charged_sleptons_(3,2)": "-1",
+      "(1,24,1)_charged_sleptons_bar_(3b,2)": "1",
+      "(1,24,1)_neutral_(1,1)+(1,3)+(8,1)": "0"
+    },
+    "diophantine_equation": "-ku**2 + 2*ku = 0",
+    "diophantine_unique_solution_N_ku_kd": [
+      3,
+      2,
+      3
+    ],
+    "exotic_4_3_chiral_only_anomalies": {
+      "SU(3)_c^2_U(1)_em": "2",
+      "SU(3)_c^3": -3,
+      "U(1)_em^3": "64/3",
+      "grav^2_U(1)_em": "12"
+    },
+    "exotic_4_3_vectorlike_paired_anomalies": {
+      "SU(3)_c^2_U(1)_em": "0",
+      "SU(3)_c^3": 0,
+      "U(1)_em^3": "0",
+      "grav^2_U(1)_em": "0"
+    },
+    "printed_typo_note": "arXiv:2407.05397 line 116 prints '3bar^c and 3bar' where the second refers to 3^c of (1,15bar,3^c).",
+    "so32_adj_dim_check": 496,
+    "table_koide_checks": {
+      "0": {
+        "dsquark_3_2_masses_MeV": [
+          "15.852644",
+          "313.85",
+          "1553.3974"
+        ],
+        "dsquark_K_and_Kinv": [
+          "0.5042449235",
+          "0.6034836703"
+        ],
+        "slepton_3_2_masses_MeV": [
+          "1553.3974",
+          "313.85",
+          "15.852644"
+        ],
+        "slepton_K_and_Kinv": [
+          "0.5042449235",
+          "0.6034836703"
+        ]
+      },
+      "alpha_SM": {
+        "dsquark_3_2_masses_MeV": [
+          "45.186028",
+          "1205.2557",
+          "632.65826"
+        ],
+        "dsquark_K_and_Kinv": [
+          "0.4246539548",
+          "0.5196025626"
+        ],
+        "slepton_3_2_masses_MeV": [
+          "1776.9327",
+          "0.51098386",
+          "105.65631"
+        ],
+        "slepton_K_and_Kinv": [
+          "0.6666666667",
+          "0.8514501107"
+        ]
+      },
+      "pi/2": {
+        "dsquark_3_2_masses_MeV": [
+          "26.924073",
+          "1829.2519",
+          "26.924073"
+        ],
+        "dsquark_K_and_Kinv": [
+          "0.6666666667",
+          "0.4477152502"
+        ],
+        "slepton_3_2_masses_MeV": [
+          "914.62593",
+          "53.848147",
+          "914.62593"
+        ],
+        "slepton_K_and_Kinv": [
+          "0.4093647858",
+          "0.5066719041"
+        ]
+      },
+      "pi/4": {
+        "dsquark_3_2_masses_MeV": [
+          "42.047927",
+          "1255.4",
+          "585.65207"
+        ],
+        "dsquark_K_and_Kinv": [
+          "0.4307806183",
+          "0.5250061507"
+        ],
+        "slepton_3_2_masses_MeV": [
+          "1756.9562",
+          "2.0928385e-159",
+          "126.14378"
+        ],
+        "slepton_K_and_Kinv": [
+          "singular(m=0)",
+          "singular(m=0)"
+        ]
+      }
+    }
+  },
+  "theorem": "T5_so32_potential_cw",
+  "u3_potential_hessian": {
+    "cayley_hamilton_p4_verified": true,
+    "full_9D_hessian_eigenvalues": [
+      "0 (x7: 6 U(3)->U(1)^3 Goldstones + 1 Brannen flat mode theta)",
+      "2*kap*v^2",
+      "9*lam*v^2"
+    ],
+    "g_in_Md_sample": "(-3*m1*m2 - 3*m1*m3 - 3*m2*m3 + 2*(sqrt(m1)*sqrt(m2) + sqrt(m1)*sqrt(m3) + sqrt(m2)*sqrt(m3))**2)/(2*m1*m2*m3)",
+    "grad_g_dot_grad_h": "0",
+    "grad_g_norm_sq": "9*v**2",
+    "grad_h_norm_sq": "4*v**2",
+    "gradient_zero_all_theta": true,
+    "non_polynomial_in_Md": true,
+    "note": "Exact global minimum sits on the Koide cone K(Phi^2)=2/3 with strictly positive transverse curvature for lam, kap > 0; Brannen angle theta is an exact tree-level flat direction!",
+    "numeric_check_evals": [
+      -3.848212958088335e-15,
+      8.750000000000004,
+      73.12499999999997
+    ],
+    "numeric_expected_evals": [
+      0.0,
+      8.75,
+      73.125
+    ],
+    "potential_formula": "V(Phi) = (lam/2)*(Tr(Phi)^2 - (3/2)*Tr(Phi^2))^2 + (kap/4)*(Tr(Phi^2) - v^2)^2"
+  }
+}

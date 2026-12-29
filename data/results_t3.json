@@ -1,0 +1,155 @@
+{
+  "cacciapaglia_sannino_decoupling": {
+    "M_ratios": {
+      "M1_over_M2_sqrt_ms_md": "4.445892199",
+      "M1_over_M3_sqrt_mb_md": "29.84356376",
+      "M2_over_M3_sqrt_mb_ms": "6.712615246"
+    },
+    "benchmark_M3_2TeV": {
+      "Lambda_D_GeV": "2.79577e+10",
+      "Lambda_S_GeV": "26204.1262",
+      "M1_GeV": "62608.54619",
+      "M2_GeV": "14003.83239",
+      "M3_GeV": "2000.0",
+      "hessian_4x4_eigenvalues_GeV2": [
+        15647.088772367404,
+        4002664.7241431726,
+        196107375.8917996,
+        3919830059.271081
+      ],
+      "hessian_positive_definite": true,
+      "mu0_sq_eff_GeV2": "5117.608997",
+      "muc_GeV": "320.9981612",
+      "muc_over_M3": "0.1604990806",
+      "vev_shift_frac_sum_vi2_over_v02": "0.00066385204"
+    },
+    "fcnc_DeltaF2_benchmarks": {
+      "Bd_mix_C4_limit_GeV_m2": 5e-13,
+      "Bs_mix_C4_limit_GeV_m2": 2e-11,
+      "K0_mix_C4_limit_GeV_m2": 3e-15,
+      "M1_required_if_Cabibbo_angle_K": 3834133830.836811,
+      "M2_required_if_Cabibbo_angle_K": 3834133830.836811,
+      "M3_required_if_Cabibbo_angle_Bs": 8556856.247440053,
+      "theta12_max_at_M2": 8.217924641887127e-07,
+      "theta13_max_at_M3": 1.5151988103772556e-06,
+      "theta23_max_at_M3": 9.582958697539399e-06
+    },
+    "portal_and_pole_shifts": {
+      "M3_min_GeV_1sigma_at_lp1": "725.7662",
+      "abs_lp_max_neg_1sigma_at_2TeV": "-7.3748197",
+      "abs_lp_max_pos_1sigma_at_2TeV": "7.5939286",
+      "delta_Kinv_lp_minus1_at_2TeV": "0.00013654517",
+      "delta_Kinv_lp_plus1_at_2TeV": "-0.00013601209",
+      "delta_Kinv_mh_pole_shift_at_2TeV": "3.5214335e-5",
+      "sig_1s_Kinv_pdg26": "0.0010199364"
+    },
+    "symbolic_Veff_CS_eq19_verified": true,
+    "symbolic_stationarity_verified": true
+  },
+  "inverse_seesaw_9x9": {
+    "benchmark_LamF_1e6GeV": {
+      "K_inv_exact": "0.6666571288991452",
+      "MF_diag_GeV": [
+        2389262.886500208,
+        534413.2557604426,
+        76323.85773934909
+      ],
+      "delta_K_inv": "-9.5377675e-6",
+      "heavy_6_svd_GeV": [
+        7181.477552736533,
+        266640.4364634652,
+        811633.4004409423,
+        1071096.4575311388,
+        2020655.4747204832,
+        2825111.576898333
+      ],
+      "leading_GeV": [
+        "0.0042716137583484",
+        "0.08538181976502",
+        "4.186"
+      ],
+      "light_80dps_GeV": [
+        "0.0042716137330951",
+        "0.085381790168703",
+        "4.183561258143"
+      ],
+      "light_9x9_svd_GeV": [
+        0.00427161373316295,
+        0.08538179016876207,
+        4.183561258143102
+      ],
+      "mLR_GeV": 174.104,
+      "muS_GeV": 804456.1064494639
+    },
+    "benchmark_LamF_2TeV": {
+      "K_inv_exact": "0.6482473710486858",
+      "MF3_GeV": 152.6477154786982,
+      "delta_K_inv": "-0.018419296",
+      "muS_GeV": 3.2178244257978563,
+      "note": "At m_L=m_R=m, exact m_eff = m^2 mu_S / (M_F^2 + m^2) shifts K^-1 identically to the CS-18H Higgs-portal shift with lp*v0^2 -> m^2!"
+    },
+    "exact_det_M3": "-m_L * m_R * mu_S",
+    "exact_schur_formula": "m_eff = m_L * M_F^-1 * mu_S * M_F^-1 * m_R",
+    "exact_secular_eq": "lam^3 - mu_S lam^2 - (M_F^2 + m_L m_R) lam + m_L m_R mu_S = 0",
+    "exact_singular_value_leading_denom": "m_eff = m_L m_R mu_S / sqrt((M_F^2 + m_L^2)(M_F^2 + m_R^2)) + O(mu_S^3/M_F^4)"
+  },
+  "power_classification": {
+    "table": [
+      {
+        "K_down_pdg26_mixed": "0.906389226422",
+        "K_lepton_pdg26": "0.989853651944",
+        "dev_down_pct": "35.9584",
+        "dev_lepton_pct": "48.478",
+        "mechanism": "Inverse squared-mass rule: m ~ Phi^-4 (no minimal model)",
+        "p_inv_power": "2",
+        "q": "-2"
+      },
+      {
+        "K_down_pdg26_mixed": "0.664104710873",
+        "K_lepton_pdg26": "0.851449221986",
+        "dev_down_pct": "-0.384293",
+        "dev_lepton_pct": "27.7174",
+        "mechanism": "EXACT inverse Koide: m ~ Phi^-2 (Seiberg/Konishi <M>, CS-18H heavy-Higgs decoupling, Dirac inverse seesaw)",
+        "p_inv_power": "1",
+        "q": "-1"
+      },
+      {
+        "K_down_pdg26_mixed": "0.45816279134",
+        "K_lepton_pdg26": "0.559172479015",
+        "dev_down_pct": "-31.2756",
+        "dev_lepton_pct": "-16.1241",
+        "mechanism": "Standard Dirac universal seesaw: m = m_L M_F^-1 m_R ~ Phi^-1 (FAILS inverse Koide!)",
+        "p_inv_power": "1/2",
+        "q": "-1/2"
+      },
+      {
+        "K_down_pdg26_mixed": "0.480325772779",
+        "K_lepton_pdg26": "0.478034348779",
+        "dev_down_pct": "-27.9511",
+        "dev_lepton_pct": "-28.2948",
+        "mechanism": "Linear Yukawaon: m ~ Phi (FAILS direct Koide!)",
+        "p_inv_power": "-1/2",
+        "q": "1/2"
+      },
+      {
+        "K_down_pdg26_mixed": "0.731848396757",
+        "K_lepton_pdg26": "0.666664602572",
+        "dev_down_pct": "9.77726",
+        "dev_lepton_pct": "-0.000309614",
+        "mechanism": "Direct Koide: m ~ Phi^2 (Koide 1990 Yukawaon; charged leptons)",
+        "p_inv_power": "-1",
+        "q": "1"
+      },
+      {
+        "K_down_pdg26_mixed": "0.955421535053",
+        "K_lepton_pdg26": "0.893566870081",
+        "dev_down_pct": "43.3132",
+        "dev_lepton_pct": "34.035",
+        "mechanism": "Quartic Yukawaon: m ~ Phi^4 (no minimal model)",
+        "p_inv_power": "-2",
+        "q": "2"
+      }
+    ]
+  },
+  "theorem": "T3_multi_higgs_seesaw"
+}
