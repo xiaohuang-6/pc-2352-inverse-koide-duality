@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Theorem 1: Exact algebraic geometry, Cremona/Hodge involution, self-dual
-geometric progression, PDG 2024/2026 inverse Koide Arb enclosures, Brannen
-phases, best-fit power exponent q*, and Galois Eq. (7) audit for PC-2352.
+geometric progression (prior: accepted #11212 / PC-163), PDG 2024/2026 inverse
+Koide Arb enclosures, Brannen phases, best-fit power exponent q*, and Galois
+Eq. (7) sign-branch audit (prior: #11212; Rev. 1 fixes (d,s,-b) vs (d,-s,b)
+label and explicitly evaluates K^-1(d,-s,b) ~ 2.4684) for PC-2352.
 """
 from __future__ import annotations
 
@@ -285,26 +287,62 @@ def symbolic_algebra() -> dict[str, object]:
     qt_eq = t**2 + qb**2 + su**2 - 4 * (qb * su + su * t + qb * t)
     qt_sols = [sp.simplify(s) for s in sp.solve(qt_eq, t)]
     mt_over_mc_sols = [sp.simplify(sp.expand((s / su) ** 2)) for s in qt_sols]
-    # Inverse tuple K^-1(m_d, m_s=1, m_b=mb_chain) = 2/3 for m_b/m_d (positive-s branch AND negative-s branch):
+    # Inverse tuple K^-1(m_d, m_s=1, m_b=mb_chain) = 2/3 for m_b/m_d.
+    # Multiply inverse square-root charges (1/sqrt(m_d), 1/sqrt(m_s), 1/sqrt(m_b))
+    # by sqrt(m_b) = qb: the rescaled charges for (d, s, b) are (qd, qb, 1)!
+    # Check all three relevant sign assignments carefully:
     qinv_d = sp.Symbol("qd", positive=True)
+    # 1) Positive charges (d, +s, +b) <-> (qd, +qb, +1):
     eq_inv_d_pos = qinv_d**2 + mb_chain + 1 - 4 * (qinv_d * qb + qinv_d + qb)
     qd_sols_pos = [sp.simplify(s) for s in sp.solve(eq_inv_d_pos, qinv_d)]
     mb_over_md_sols = [sp.simplify(sp.expand(s**2)) for s in qd_sols_pos]
-    eq_inv_d_neg = qinv_d**2 + mb_chain + 1 - 4 * (-qinv_d * qb + qinv_d - qb)
-    # Wait: K^-1(d, -s, b) has q_inv = (qd, -qb, 1) -> qd^2 + mb + 1 - 4*(-qd*qb + qd - qb) = 0
-    qd_sols_neg = [sp.simplify(s) for s in sp.solve(eq_inv_d_neg, qinv_d)]
-    mb_over_md_neg_s_sols = [sp.simplify(sp.expand(s**2)) for s in qd_sols_neg]
-    # Also check K^-1(d, -s, b) with (-1) on s: q_inv = (qd, -1, qb) -> qd^2 + 1 + mb - 4*(-qd + qd*qb - qb) = 0
-    eq_inv_d_negs = qinv_d**2 + mb_chain + 1 - 4 * (-qinv_d + qinv_d * qb - qb)
-    mb_over_md_negs_sols = [sp.simplify(sp.expand(s**2)) for s in sp.solve(eq_inv_d_negs, qinv_d)]
-    assert any(sp.simplify(s - (151 + 28 * sp.sqrt(3))) == 0 for s in mb_over_md_negs_sols)
+    # 2) Negative-s charges (d, -s, +b) <-> (qd, -qb, +1):
+    #    qd^2 + 4*(qb - 1)*qd + (qb^2 + 4*qb + 1) = 0 has ZERO positive roots qd > 0!
+    #    (Its two negative roots are equivalent up to overall sign to (d, +s, -b).)
+    eq_inv_d_neg_s = qinv_d**2 + mb_chain + 1 - 4 * (-qinv_d * qb + qinv_d - qb)
+    qd_sols_neg_s = [sp.simplify(s) for s in sp.solve(eq_inv_d_neg_s, qinv_d)]
+    mb_over_md_neg_s_sols = [sp.simplify(sp.expand(s**2)) for s in qd_sols_neg_s]
+    assert len(qd_sols_neg_s) == 0, f"Expected no positive root for (d,-s,+b), got {qd_sols_neg_s}"
+    # 3) Negative-b charges (d, +s, -b) <-> (qd, +qb, -1):
+    #    THIS branch yields the Galois conjugate 151 + 28*sqrt(3)!
+    eq_inv_d_neg_b = qinv_d**2 + mb_chain + 1 - 4 * (qinv_d * qb - qinv_d - qb)
+    qd_sols_neg_b = [sp.simplify(s) for s in sp.solve(eq_inv_d_neg_b, qinv_d)]
+    mb_over_md_neg_b_sols = [sp.simplify(sp.expand(s**2)) for s in qd_sols_neg_b]
+    assert any(sp.simplify(s - (151 + 28 * sp.sqrt(3))) == 0 for s in mb_over_md_neg_b_sols)
+    # Direct evaluation of K^-1 at (m_b/m_s = 16 + 8*sqrt(3), m_b/m_d = 151 + 28*sqrt(3))
+    # for all four sign assignments (m_s = 1, m_b = qb^2, m_d = qb^2 / (151 + 28*sqrt(3))):
+    mb_mp = mp.mpf(16) + 8 * mp.sqrt(3)
+    ms_mp = mp.mpf(1)
+    md_mp_151p = mb_mp / (mp.mpf(151) + 28 * mp.sqrt(3))
+    def kinv_signed(sd: int, ss: int, sb: int) -> mp.mpf:
+        u_d_s = sd / mp.sqrt(md_mp_151p)
+        u_s_s = ss / mp.sqrt(ms_mp)
+        u_b_s = sb / mp.sqrt(mb_mp)
+        return (1 / md_mp_151p + 1 / ms_mp + 1 / mb_mp) / (u_d_s + u_s_s + u_b_s) ** 2
+    kinv_pos_sb_151p = kinv_signed(1, 1, 1)
+    kinv_neg_b_151p = kinv_signed(1, 1, -1)
+    kinv_neg_s_151p = kinv_signed(1, -1, 1)
+    kinv_neg_d_151p = kinv_signed(-1, 1, 1)
+    assert abs(kinv_neg_b_151p - mp.mpf(2) / 3) < mp.mpf("1e-70")
+    assert abs(kinv_neg_s_151p - mp.mpf("2.468415933672888")) < mp.mpf("1e-12")
+    # Exact symbolic confirmation that K^-1(d, +s, -b) == 2/3 at 151 + 28*sqrt(3)
+    qd_151p = sp.sqrt(151 + 28 * sp.sqrt(3))
+    assert sp.simplify((qd_151p**2 + qb**2 + 1) / (qd_151p + qb - 1)**2 - sp.Rational(2, 3)) == 0
     # And check K^-1(m_d, m_c, m_b) = 2/3 (different tuple!) gives 151 - 28*sqrt(3) = 102.502577:
-    qc_inv = sp.simplify(sp.sqrt(sp.expand(mb_chain / u_val)))
+    qc_inv = sp.simplify(qb / su)
     eq_inv_dcb = qinv_d**2 + qc_inv**2 + 1 - 4 * (qinv_d * qc_inv + qinv_d + qc_inv)
     mb_over_md_dcb = [float(sp.expand(s**2).evalf()) for s in sp.solve(eq_inv_dcb, qinv_d)]
 
     # Check K(m_c, m_b, m_t) directly on exact seed (c=1, b=mb_chain/u_val):
     return {
+        "prior_work_note": (
+            "Accepted #11212 (PC-163) already established the self-dual geometric progression "
+            "(theta_sd=9.295189 deg, r^2=(23+5*sqrt(21))/2) and the Eq. (7) wrong-sign branch "
+            "(151+/-28*sqrt(3), positive-branch 650.4292). New in Theorem 1 here: explicit irreducible "
+            "degree-4 P_dir and Cremona-dual degree-8 P_inv polynomials over Q, 90% CL->1sigma rescaled "
+            "PDG 2026 Arb enclosure and charges/q*/theta_d^inv, nested-radical closed form for 650.4292, "
+            "and explicit (d,-s,+b) ~ 2.4684 sign-audit regression check (Rev. 1 fix for (d,+s,-b))."
+        ),
         "P_dir_in_e1e2e3": str(P_dir_e),
         "P_inv_in_e1e2e3": str(P_inv_e),
         "P_dir_degree": 4,
@@ -329,9 +367,16 @@ def symbolic_algebra() -> dict[str, object]:
         "galois_chain_mt_over_mc_sols": [str(s) for s in mt_over_mc_sols],
         "galois_chain_mb_over_md_sols": [str(s) for s in mb_over_md_sols],
         "galois_chain_mb_over_md_pos_s_num": [float(s.evalf()) for s in mb_over_md_sols],
-        "galois_chain_mb_over_md_neg_s_sols": [str(s) for s in mb_over_md_negs_sols],
-        "galois_chain_mb_over_md_neg_s_num": [float(s.evalf()) for s in mb_over_md_negs_sols],
+        "galois_chain_mb_over_md_neg_b_sols": [str(s) for s in mb_over_md_neg_b_sols],
+        "galois_chain_mb_over_md_neg_b_num": [float(s.evalf()) for s in mb_over_md_neg_b_sols],
+        "galois_chain_mb_over_md_neg_s_pos_qd_sols": [str(s) for s in mb_over_md_neg_s_sols],
         "galois_chain_mb_over_md_dcb_num": mb_over_md_dcb,
+        "galois_Kinv_at_151p28sqrt3": {
+            "(+d,+s,+b)": mp.nstr(kinv_pos_sb_151p, 16),
+            "(+d,+s,-b)": mp.nstr(kinv_neg_b_151p, 16),
+            "(+d,-s,+b)": mp.nstr(kinv_neg_s_151p, 16),
+            "(-d,+s,+b)": mp.nstr(kinv_neg_d_151p, 16),
+        },
         "galois_rivero_eq7_151_minus_28sqrt3": mp.nstr(mp.mpf(151) - 28 * mp.sqrt(3), 15),
         "galois_rivero_eq7_sigma_151_plus_28sqrt3": mp.nstr(mp.mpf(151) + 28 * mp.sqrt(3), 15),
         "galois_matches_mt_over_mc": any(
@@ -340,8 +385,11 @@ def symbolic_algebra() -> dict[str, object]:
         "galois_matches_mb_over_md_sigma": any(
             sp.simplify(s - (151 + 28 * sp.sqrt(3))) == 0 for s in mb_over_md_sols
         ),
+        "galois_matches_mb_over_md_neg_b_sigma": any(
+            sp.simplify(s - (151 + 28 * sp.sqrt(3))) == 0 for s in mb_over_md_neg_b_sols
+        ),
         "galois_matches_mb_over_md_neg_s_sigma": any(
-            sp.simplify(s - (151 + 28 * sp.sqrt(3))) == 0 for s in mb_over_md_negs_sols
+            sp.simplify(s - (151 + 28 * sp.sqrt(3))) == 0 for s in mb_over_md_neg_s_sols
         ),
         "galois_matches_mb_over_md_unsigma": any(
             sp.simplify(s - (151 - 28 * sp.sqrt(3))) == 0 for s in mb_over_md_sols
@@ -519,8 +567,9 @@ def main() -> None:
     OUT_PATH.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"T1 DONE: Kinv_26_mixed={result['pdg2026_mixed']['K_inv']} ({result['pdg2026_mixed']['z_score_from_2_3']} sigma), "
           f"theta_sd={sym['self_dual_theta_deg']:.6f} deg, "
-          f"galois_matches_sigma={sym['galois_matches_mb_over_md_sigma']}, "
-          f"galois_matches_unsigma={sym['galois_matches_mb_over_md_unsigma']}, "
+          f"galois_neg_b_sigma={sym['galois_matches_mb_over_md_neg_b_sigma']}, "
+          f"galois_neg_s_sigma={sym['galois_matches_mb_over_md_neg_s_sigma']}, "
+          f"Kinv(d,-s,b)={sym['galois_Kinv_at_151p28sqrt3']['(+d,-s,+b)'][:6]}, "
           f"arb_monotone={box_26_1s['monotone_certified']} (tighten {box_26_1s['tightening_factor']:.2f}x)")
 
 

@@ -101,6 +101,7 @@
       "0"
     ]
   },
+  "scope_note": "Conditional preservation/inversion illustration and obstruction audit: takes the electric mass matrix m = M_0 Phi^2 on the Koide cone 3 Tr(Phi^2) = 2 (Tr Phi)^2 as input, verifies that holomorphic Seiberg/Konishi inversion maps it to <M> ~ Phi^-2 with K^-1(<M>) = K(m) = 2/3, and quantifies anomaly matching, Kahler sensitivity (|c| <= 0.01024), and shared-Phi phase exclusion. Does NOT dynamically derive 2/3 or include the coupling generating SM down-type quark masses from <M>.",
   "seiberg_thooft_anomalies_Nc3": [
     {
       "Nc": 3,

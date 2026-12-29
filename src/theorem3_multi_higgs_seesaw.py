@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Theorem 3: Dynamical power classification m_i ~ (w0 + w_i)^(-p), exact
-Cacciapaglia-Sannino (arXiv:2407.17281) Eq. (17) heavy-Higgs decoupling and
-Delta F = 2 FCNC bounds, and exact 9x9 renormalizable Dirac inverse-seesaw
-theorem m_eff = m_L M_F^-1 mu_S M_F^-1 m_R for PC-2352.
+"""Theorem 3: Conditional transfer illustrations and obstruction bounds for
+PC-2352: dynamical power classification m_i ~ (w0 + w_i)^(-p), Cacciapaglia-Sannino
+(arXiv:2407.17281) Eq. (17) heavy-Higgs decoupling and Delta F = 2 FCNC bounds,
+and 9x9 renormalizable Dirac inverse-seesaw transfer m_eff = m_L M_F^-1 mu_S M_F^-1 m_R.
+Both models take Phi on the Koide cone as input (and fix scales to match m_b);
+they do NOT derive 2/3 or the matching scales from first principles.
 """
 from __future__ import annotations
 
@@ -350,6 +352,14 @@ def main() -> None:
 
     result = {
         "theorem": "T3_multi_higgs_seesaw",
+        "scope_note": (
+            "Conditional transfer illustrations and FCNC/stability bounds: both the CS-18H "
+            "heavy-Higgs decoupling (M_i = Lambda_S Phi_i) and the 9x9 Dirac inverse seesaw "
+            "(M_F = Lambda_F Phi, flavor-universal m_L, m_R, mu_S tuned to m_b) take Phi on "
+            "the Koide cone as input. They classify which power p = 2 transfers K(Phi^2) = 2/3 "
+            "to K^-1(m_d) = 2/3 and quantify portal/threshold/FCNC constraints, without deriving "
+            "2/3, the matching scales, or the flavor-basis alignment dynamically."
+        ),
         "power_classification": pcls,
         "cacciapaglia_sannino_decoupling": cs,
         "inverse_seesaw_9x9": iss,

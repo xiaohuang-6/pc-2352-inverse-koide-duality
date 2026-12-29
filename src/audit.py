@@ -49,7 +49,12 @@ def run_audit(data_dir: pathlib.Path) -> tuple[int, list[str], dict[str, object]
     chk(sym1["self_dual_AM_GM_HM"] == ["1", "1/2", "1/4"], "T1: AM:GM:HM mismatch")
     chk(sym1["galois_matches_mt_over_mc"] is True, "T1: Galois mt/mc mismatch")
     chk(sym1["galois_matches_mb_over_md_sigma"] is False, "T1: positive-s mb/md must NOT match sigma(151-28sqrt3)")
-    chk(sym1["galois_matches_mb_over_md_neg_s_sigma"] is True, "T1: negative-s mb/md must match 151+28sqrt3")
+    chk(sym1["galois_matches_mb_over_md_neg_b_sigma"] is True, "T1: negative-b (d,+s,-b) mb/md must match 151+28sqrt3")
+    chk(sym1["galois_matches_mb_over_md_neg_s_sigma"] is False, "T1: negative-s (d,-s,+b) mb/md must NOT match 151+28sqrt3")
+    chk(len(sym1["galois_chain_mb_over_md_neg_s_pos_qd_sols"]) == 0, "T1: (d,-s,+b) must have zero qd>0 roots")
+    chk(abs(float(sym1["galois_Kinv_at_151p28sqrt3"]["(+d,+s,-b)"]) - 2.0 / 3.0) < 1e-12, "T1: K^-1(+d,+s,-b) at 151+28sqrt3 must equal 2/3")
+    chk(abs(float(sym1["galois_Kinv_at_151p28sqrt3"]["(+d,-s,+b)"]) - 2.468415933672888) < 1e-10, "T1: K^-1(+d,-s,+b) at 151+28sqrt3 must be ~2.4684")
+    chk("#11212" in sym1.get("prior_work_note", ""), "T1: prior_work_note must credit #11212")
 
     m_d = float(t1["pdg2026_mixed"]["m_d_MeV"])
     m_s = float(t1["pdg2026_mixed"]["m_s_MeV"])
@@ -70,7 +75,9 @@ def run_audit(data_dir: pathlib.Path) -> tuple[int, list[str], dict[str, object]
     chk(abs(float(t1["leptons_pdg2026"]["theta_abs_deg"]) - float(cpp["t1_theta_e_deg"])) < 1e-9, "T1: theta_e Py vs C++ mismatch")
     chk(abs(float(t1["pdg2026_mixed"]["theta_inv_abs_deg"]) - float(cpp["t1_theta_d_inv_deg"])) < 1e-9, "T1: theta_d Py vs C++ mismatch")
     chk(abs(float(sym1["galois_chain_mb_over_md_pos_s_num"][0]) - float(cpp["t1_galois_pos_s"])) < 1e-9, "T1: galois pos_s mismatch")
-    chk(abs(float(sym1["galois_chain_mb_over_md_neg_s_num"][0]) - float(cpp["t1_galois_neg_s"])) < 1e-9, "T1: galois neg_s mismatch")
+    chk(abs(float(sym1["galois_chain_mb_over_md_neg_b_num"][0]) - float(cpp["t1_galois_neg_b"])) < 1e-9, "T1: galois neg_b mismatch")
+    chk(abs(float(cpp["t1_kinv_neg_b_at_151p"]) - 2.0 / 3.0) < 1e-14, "T1: C++ K^-1(+d,+s,-b) != 2/3")
+    chk(abs(float(sym1["galois_Kinv_at_151p28sqrt3"]["(+d,-s,+b)"]) - float(cpp["t1_kinv_neg_s_at_151p"])) < 1e-12, "T1: K^-1(+d,-s,+b) Py vs C++ mismatch")
 
     # --- T2 dynamic checks ---
     seib = t2["seiberg_thooft_anomalies_Nc3"]
@@ -85,6 +92,7 @@ def run_audit(data_dir: pathlib.Path) -> tuple[int, list[str], dict[str, object]
     chk(cpp["t2_seiberg_suL2R_diff"] == 0 and cpp["t2_cs_sm_su2_Y_x6"] == 0 and cpp["t2_cs_sm_su3_Y_x6"] == 0, "T2: C++ anomaly check failed")
     chk(0.0 < float(t2["kahler_obstruction"]["c_max_linear_1sigma"]) < 0.05, "T2: Kahler |c_max| out of range")
     chk(abs(float(t2["shared_Phi_phase_obstruction_mixed"]["z_score"])) > 10.0, "T2: shared-Phi phase mismatch should be >10 sigma")
+    chk("conditional" in t2.get("scope_note", "").lower() and "input" in t2.get("scope_note", "").lower(), "T2: scope_note must state conditional/input framing")
 
     # --- T3 dynamic checks ---
     cs3 = t3["cacciapaglia_sannino_decoupling"]
@@ -96,6 +104,7 @@ def run_audit(data_dir: pathlib.Path) -> tuple[int, list[str], dict[str, object]
     iss3 = t3["inverse_seesaw_9x9"]
     chk(abs(float(iss3["benchmark_LamF_1e6GeV"]["delta_K_inv"])) < 1e-4, "T3: ISS at 1e6 GeV should preserve K^-1 within 1e-4")
     chk(abs(float(iss3["benchmark_LamF_2TeV"]["K_inv_exact"]) - float(cpp["t3_iss_kinv_2TeV"])) < 1e-10, "T3: ISS 2TeV Py vs C++ mismatch")
+    chk("conditional" in t3.get("scope_note", "").lower() and "input" in t3.get("scope_note", "").lower(), "T3: scope_note must state conditional/input framing")
 
     # --- T4 dynamic checks ---
     sym4 = t4["symbolic"]
@@ -114,6 +123,9 @@ def run_audit(data_dir: pathlib.Path) -> tuple[int, list[str], dict[str, object]
     chk(abs(row_1e6_30["Kinv_at_M_GUT"] - float(cpp["t4_mssm_kinv_GUT_1e6_tb30"])) < 1e-6, "T4: MSSM GUT Py vs C++ mismatch")
     for row in t4["ahs_2025_mssm_pdg2024_comparison"]:
         chk(abs(row["diff_3TeV"]) < 1e-3 and abs(row["diff_10TeV"]) < 1e-3, f"T4: AHS comparison drift at tanb={row['tanb']}")
+    pw4 = t4.get("prior_work_comparison_11212", {})
+    chk("#11212" in pw4.get("prior_work_note", ""), "T4: prior_work_comparison_11212 must credit #11212")
+    chk(abs(float(pw4.get("error_bar_ratio_11212_over_PC2352", 0.0)) - 1.644853626951) < 0.02, "T4: error bar ratio vs #11212 must match z_90 ~ 1.645")
 
     # --- T5 dynamic checks ---
     so = t5["so32_rivero_2024_audit"]
@@ -128,6 +140,8 @@ def run_audit(data_dir: pathlib.Path) -> tuple[int, list[str], dict[str, object]
     cw = t5["coleman_weinberg_phase"]
     chk(cw["fermion_10p86_is_global_min"] is True and cw["boson_10p86_is_local_min"] is False, "T5: CW fermion/boson dichotomy failed")
     chk(abs(float(cpp["t5_cw_ferm_min_deg"]) - 10.86) < 0.05, "T5: C++ CW fermion min deg mismatch")
+    chk(0.0 < float(cw["fermion_interior_window_rel_width_pct"]) < 1.0, "T5: CW interior window relative width must be <1%")
+    chk("conditional" in t5.get("scope_note", "").lower() and "tuned" in t5.get("scope_note", "").lower(), "T5: scope_note must state conditional/tuned framing")
 
     # Primary sources audit check (if present)
     psa_path = data_dir / "primary_sources_audit.json"

@@ -3,6 +3,14 @@
 the Standard Model (1 Higgs doublet) and supersymmetric / dual-Higgs extensions
 (MSSM, 2HDM-II, Cacciapaglia-Sannino 18-Higgs emergent-SUSY magnetic dual).
 
+Prior work credited: accepted submission #11212 (PC-163) already documented
+the PDG 2026 collapse of the SM crossing scale (344.37 TeV -> 993.98 GeV).
+New here: exact analytic flavor-universal cancellation & SM vs MSSM/2HDM-II
+sign-reversal theorem, 8-benchmark AHS 2025 REAP MSSM GUT cross-check,
+V-shaped dual-threshold curve Lambda_D(Lambda_S, tan beta), common-scale
+shared-Phi phase exclusion, 90% CL -> 1sigma rescaled error band, and
+quantitative ablation against #11212's SM crossing values.
+
 Implements from primary-source equations:
 - 4-loop QCD beta_QCD (van Ritbergen-Vermaseren-Larin, hep-ph/9701390) &
   gamma_m (Chetyrkin, hep-ph/9703278) for running d, s from 2 GeV -> m_b -> M_t.
@@ -41,7 +49,7 @@ def prove_sign_reversal_symbolic() -> dict[str, object]:
     """
     u1, u2, u3 = sp.symbols("u1 u2 u3", positive=True)
     g0, gb, gt = sp.symbols("g0 gb gt", real=True)
-    yt, yb, g1, g2, g3 = sp.symbols("yt yb g1 g2 g3", positive=True)
+    yt, yb, ytau, g1, g2, g3 = sp.symbols("yt yb ytau g1 g2 g3", positive=True)
 
     # K^-1 = (u1^2 + u2^2 + u3^2)/(u1 + u2 + u3)^2 with u_i = m_i^(-1/2)
     # du_i/dt = -(1/2) * gamma_i * u_i where gamma_i = d(ln m_i)/d(ln mu)
@@ -92,11 +100,11 @@ def prove_sign_reversal_symbolic() -> dict[str, object]:
     assert ratio_MSSM_to_SM == sp.Rational(2, 3)
     assert ratio_2HDM_to_SM == sp.Rational(1, 3)
 
-    # Compute exact 2-loop SM dg_SM_2L (from Buttazzo et al. 1307.3536):
-    # Subtract Higgs-WF trace terms (identical to y_tau's y_t^2 and y_b^2 lines) from y_b^2 equation!
+    # Compute exact 2-loop SM dg_SM_2L (from Buttazzo et al. 1307.3536 artv2.tex
+    # minus universal Higgs-WF trace terms from Machacek-Vaughn / Luo-Xiao):
     dg_SM_2L = (
-        yt**2 * (sp.Rational(13, 2) * yt**2 - sp.Rational(17, 4) * yb**2 - 16 * g3**2 + sp.Rational(9, 16) * g2**2 - sp.Rational(79, 80) * g1**2)
-        + yb**2 * (-sp.Rational(21, 4) * yb**2 + 16 * g3**2 + sp.Rational(135, 16) * g2**2 + sp.Rational(187, 80) * g1**2)
+        yt**2 * (sp.Rational(13, 2) * yt**2 - sp.Rational(17, 4) * yb**2 + sp.Rational(5, 4) * ytau**2 - 16 * g3**2 + sp.Rational(9, 16) * g2**2 - sp.Rational(79, 80) * g1**2)
+        + yb**2 * (-sp.Rational(21, 4) * yb**2 - sp.Rational(9, 4) * ytau**2 + 16 * g3**2 + sp.Rational(135, 16) * g2**2 + sp.Rational(187, 80) * g1**2)
     ) / (16 * sp.pi**2) ** 2
     # Wait: double check y_t^2 y_b^2 coefficient in SM 2-loop!
     # In dy_b^2 (1307.3536): yt^2*(-11/4 yb^2 + 5/4 ytau^2) + yb^2*(-9/4 ytau^2)
@@ -282,8 +290,8 @@ def sm_rhs(state: list[float]) -> list[float]:
     # included for accurate running of absolute yb, ys, yd!)
     fb_common_1L = 3.0 * yt2 + 3.0 * yb2 + ytau2 - 8.0 * g32 - 2.25 * g22 - 0.25 * g12
     fb_common_2L = (
-        yt2 * (-6.75 * yt2 + 1.5 * yb2 - 6.75 * ytau2 + 20.0 * g32 + 45.0 / 8.0 * g22 + 17.0 / 8.0 * g12)
-        + yb2 * (-6.75 * yb2 - 6.75 * ytau2 + 20.0 * g32 + 45.0 / 8.0 * g22 + 5.0 / 8.0 * g12)
+        yt2 * (-6.75 * yt2 + 1.5 * yb2 + 20.0 * g32 + 45.0 / 8.0 * g22 + 17.0 / 8.0 * g12)
+        + yb2 * (-6.75 * yb2 + 20.0 * g32 + 45.0 / 8.0 * g22 + 5.0 / 8.0 * g12)
         + ytau2 * (-2.25 * ytau2 + 15.0 / 8.0 * g22 + 15.0 / 8.0 * g12)
         + 6.0 * lam * lam - 108.0 * g32 * g32 - 5.75 * g22 * g22 - 127.0 / 600.0 * g12 * g12
         + 9.0 * g32 * g22 + 31.0 / 15.0 * g32 * g12 - 27.0 / 20.0 * g22 * g12
@@ -566,6 +574,150 @@ def find_dual_threshold_Lambda_D(
     }
 
 
+def sm_rhs_11212_diff(state: list[float]) -> list[float]:
+    """Variant of sm_rhs replacing our exact Buttazzo (1307.3536 artv2.tex)
+    2-loop (gamma_b - gamma_d) with accepted #11212's b2_b_extra expression
+    (-0.25 yt^4 + yt^2(-16 g3^2 + 9/16 g2^2 - 43/80 g1^2 - 2.75 yb^2 + 1.25 ytau^2))
+    solely for the quantitative prior-work ablation.
+    """
+    r = sm_rhs(state)
+    g1, g2, g3, yt, yb, ys, yd, ytau, lam = state
+    g12, g22, g32 = g1 * g1, g2 * g2, g3 * g3
+    yt2, yb2, ytau2 = yt * yt, yb * yb, ytau * ytau
+    l2 = (1.0 / FOUR_PI_2) ** 2
+    exact_diff_2L = l2 * (
+        yt2 * (6.5 * yt2 - 4.25 * yb2 + 1.25 * ytau2 - 16.0 * g32 + 9.0 / 16.0 * g22 - 79.0 / 80.0 * g12)
+        + yb2 * (-5.25 * yb2 - 2.25 * ytau2 - 12.0 * lam + 16.0 * g32 + 135.0 / 16.0 * g22 + 187.0 / 80.0 * g12)
+    )
+    old_diff_2L = l2 * (
+        -0.25 * yt2 * yt2 + yt2 * (-16.0 * g32 + 9.0 / 16.0 * g22 - 43.0 / 80.0 * g12 - 2.75 * yb2 + 1.25 * ytau2)
+    )
+    r[4] += yb * (old_diff_2L - exact_diff_2L)
+    return r
+
+
+def find_sm_crossing_with_rhs(y0: list[float], Mt: float, rhs_fn, t_max: float = math.log(1e19 / 172.60356), nsteps: int = 1200) -> float | None:
+    def kinv_at_t(t: float) -> float:
+        y = rk4_integrate(rhs_fn, y0, 0.0, t, max(50, int(nsteps * abs(t) / t_max)))
+        return k_inv_3(y[6], y[5], y[4])
+
+    t_grid = [t_max * i / 100.0 for i in range(101)]
+    prev_t, prev_v = 0.0, kinv_at_t(0.0) - 2.0 / 3.0
+    if prev_v <= 0.0:
+        return Mt
+    for t in t_grid[1:]:
+        val = kinv_at_t(t) - 2.0 / 3.0
+        if val <= 0.0:
+            lo, hi = prev_t, t
+            for _ in range(45):
+                mid = 0.5 * (lo + hi)
+                if kinv_at_t(mid) - 2.0 / 3.0 > 0.0:
+                    lo = mid
+                else:
+                    hi = mid
+            return Mt * math.exp(0.5 * (lo + hi))
+        prev_t, prev_v = t, val
+    return None
+
+
+def ablation_vs_11212(y26_Mt: list[float], info26: dict[str, float], y24_Mt: list[float], info24: dict[str, float],
+                      mu_cross_26: float, mu_cross_24: float, sig_Pl_26: float, Mt26: float) -> dict[str, object]:
+    """Quantify each contribution separating PC-2352 (294.41 TeV, 937.33 GeV)
+    from accepted #11212 (344.37 TeV, 993.98 GeV) and error bar 0.001015 vs 0.001676.
+    """
+    v_norm = 246.21965 / math.sqrt(2.0)
+
+    def buttazzo_init(y_base: list[float], Mt: float, Mh: float, Mw: float = 80.363,
+                      alpha_s_MZ: float = 0.1180, yt_override: float | None = None) -> list[float]:
+        y = list(y_base)
+        g2_0 = 0.64779 + 0.00004 * (Mt - 173.34) + 0.00011 * (Mw - 80.384) / 0.014
+        gY_0 = 0.35830 + 0.00011 * (Mt - 173.34) - 0.00020 * (Mw - 80.384) / 0.014
+        y[0] = math.sqrt(5.0 / 3.0) * gY_0
+        y[1] = g2_0
+        y[2] = 1.1666 + 0.00314 * (alpha_s_MZ - 0.1184) / 0.0007 - 0.00046 * (Mt - 173.34)
+        y[3] = (0.93690 + 0.00556 * (Mt - 173.34) - 0.00042 * (alpha_s_MZ - 0.1184) / 0.0007) if yt_override is None else yt_override
+        y[8] = 0.12604 + 0.00206 * (Mh - 125.15) - 0.00004 * (Mt - 173.34)
+        return y
+
+    # PDG 2024 steps
+    y24_1726, _ = build_sm_init_at_Mt(4.70, 93.5, 4.183, 172.60, Mh=125.20, nsteps=800)
+    mu24_mt = find_sm_crossing_with_rhs(y24_1726, 172.60, sm_rhs)
+    y24_but = buttazzo_init(y24_1726, 172.60, 125.20, yt_override=162.69 / v_norm)
+    mu24_but = find_sm_crossing_with_rhs(y24_but, 172.60, sm_rhs)
+    mu24_old_b2_pc_init = find_sm_crossing_with_rhs(y24_Mt, 172.5, sm_rhs_11212_diff)
+    mu24_old_b2_but_init = find_sm_crossing_with_rhs(y24_but, 172.60, sm_rhs_11212_diff)
+    # Apply #11212's published Kinv_MZ (with 2L QED + mixed O(as*a) + 3L as dec) directly via rescaling m_b(MZ) or q_MZ shift
+    # Using published #11212 Kinv_MZ (0.66744127 vs 0.66743548 -> +5.79e-6): shift d(ln m_b) to reproduce exact Kinv_MZ shift!
+    dK_24 = 0.6674412718128941 - info24["Kinv_MZ"]
+    dK_26 = 0.6668924875642667 - info26["Kinv_MZ"]
+    # dK^-1 / d(ln m_b) = coeff_b = u_b*(S2 - u_b*S1)/S1^3 (positive!)
+    def shift_mb_for_dK(y_in: list[float], dK: float) -> list[float]:
+        y = list(y_in)
+        u = [1.0 / math.sqrt(y[6]), 1.0 / math.sqrt(y[5]), 1.0 / math.sqrt(y[4])]
+        s1, s2 = sum(u), sum(x * x for x in u)
+        coeff = u[2] * (s2 - u[2] * s1) / (s1**3)
+        y[4] *= math.exp(dK / coeff)
+        return y
+
+    mu24_full_mimic = find_sm_crossing_with_rhs(shift_mb_for_dK(y24_but, dK_24), 172.60, sm_rhs_11212_diff)
+
+    # PDG 2026 steps
+    y26_but = buttazzo_init(y26_Mt, 172.60, 125.20)
+    mu26_but = find_sm_crossing_with_rhs(y26_but, 172.60, sm_rhs)
+    mu26_old_b2_pc_init = find_sm_crossing_with_rhs(y26_Mt, Mt26, sm_rhs_11212_diff)
+    mu26_old_b2_but_init = find_sm_crossing_with_rhs(y26_but, 172.60, sm_rhs_11212_diff)
+    mu26_full_mimic = find_sm_crossing_with_rhs(shift_mb_for_dK(y26_but, dK_26), 172.60, sm_rhs_11212_diff)
+
+    return {
+        "prior_work_note": (
+            "Accepted #11212 (PC-163, commit 00f928258697647bcb33075f96e742f174233cff) already reported "
+            "the PDG 2026 collapse of the SM crossing scale (344.37 TeV -> 993.98 GeV; 346.4x). "
+            "New in Theorem 4 here: exact analytic flavor-universal cancellation and SM vs MSSM/2HDM-II/CS-18H "
+            "sign-reversal theorem, 8-benchmark AHS 2025 REAP MSSM GUT cross-check, V-shaped dual-threshold "
+            "curve Lambda_D(Lambda_S, tan beta), common-scale |theta_d^inv(mu)| mismatch vs theta_e, "
+            "90% CL->1sigma rescaled error bar (0.001015 vs #11212's unrescaled 0.001676), and this "
+            "quantitative ablation explaining the ~14.5% (PDG 2024) and ~5.7% (PDG 2026) crossing shifts."
+        ),
+        "accepted_11212_published": {
+            "mu_cross_PDG2024_GeV": 344365.7577000025,
+            "mu_cross_PDG2026_GeV": 993.9803304673975,
+            "Kinv_MZ_PDG2024": 0.6674412718128941,
+            "Kinv_MZ_PDG2026": 0.6668924875642667,
+            "Kinv_M_Pl_1sigma_unrescaled_90CL": 0.0016760643905653794,
+        },
+        "error_bar_ratio_11212_over_PC2352": 0.0016760643905653794 / sig_Pl_26,
+        "Kinv_MZ_diff_11212_minus_PC2352_PDG2024": dK_24,
+        "Kinv_MZ_diff_11212_minus_PC2352_PDG2026": dK_26,
+        "pdg2024_GeV": {
+            "0_PC2352_baseline": mu_cross_24,
+            "1_Mt_172p5_to_172p60_Mh_125p20": mu24_mt,
+            "2_plus_Buttazzo_eq55_60_and_yt_162p69": mu24_but,
+            "3_PC2352_init_plus_11212_b2_b_extra": mu24_old_b2_pc_init,
+            "4_Buttazzo_init_plus_11212_b2_b_extra": mu24_old_b2_but_init,
+            "5_plus_11212_QED_Kinv_MZ_mimic": mu24_full_mimic,
+            "yt_PC2352_vs_11212": [y24_Mt[3], y24_but[3]],
+            "g3_PC2352_vs_11212": [y24_Mt[2], y24_but[2]],
+        },
+        "pdg2026_GeV": {
+            "0_PC2352_baseline": mu_cross_26,
+            "1_Buttazzo_eq55_60_init": mu26_but,
+            "2_PC2352_init_plus_11212_b2_b_extra": mu26_old_b2_pc_init,
+            "3_Buttazzo_init_plus_11212_b2_b_extra": mu26_old_b2_but_init,
+            "4_plus_11212_QED_Kinv_MZ_mimic": mu26_full_mimic,
+            "yt_PC2352_vs_11212": [y26_Mt[3], y26_but[3]],
+            "g3_PC2352_vs_11212": [y26_Mt[2], y26_but[2]],
+        },
+        "mechanism_summary": (
+            "PC-2352 uses exact Buttazzo (arXiv:1307.3536 artv2.tex) 2-loop fyb - fyd "
+            "(+13/2 yt^4 - 79/80 g1^2 yt^2 - 17/4 yt^2 yb^2), pure 4-loop QCD below M_Z, "
+            "and 2-loop QCD + 1.0058 EW yt(Mt), while #11212 includes 2-loop QED + mixed "
+            "O(alpha_s alpha) + 3-loop alpha_s decoupling below M_Z (shifting Kinv(MZ) by "
+            "+5.78e-6), Buttazzo Eqs. (55)-(60) matching at M_t = 172.60 GeV, and a truncated "
+            "b2_b_extra (-0.25 yt^4 - 43/80 g1^2 yt^2 - 11/4 yt^2 yb^2)."
+        ),
+    }
+
+
 def main() -> None:
     sym = prove_sign_reversal_symbolic()
     Mt = 172.60356
@@ -677,8 +829,12 @@ def main() -> None:
     mu_cross_26_hi = find_sm_crossing(y_hi, Mt)
     mu_cross_26_lo = find_sm_crossing(y_lo, Mt)
 
+    # Quantitative ablation vs accepted #11212 (PC-163)
+    abl_11212 = ablation_vs_11212(y26_Mt, info26, y24_Mt, info24, mu_cross_26, mu_cross_24, sig_Pl_26, Mt)
+
     result = {
         "theorem": "T4_rg_sign_reversal",
+        "prior_work_comparison_11212": abl_11212,
         "symbolic": sym,
         "rk4_convergence_M_Pl_800_vs_1600": rk4_conv_diff,
         "pdg2026_init": info26,

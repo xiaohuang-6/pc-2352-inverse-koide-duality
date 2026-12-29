@@ -14,7 +14,8 @@ import subprocess
 import sys
 
 if not __debug__ or os.environ.get("PYTHONOPTIMIZE", ""):
-    raise SystemExit("REFUSED: optimization flag (-O / PYTHONOPTIMIZE) is forbidden.")
+    sys.stderr.write("REFUSED: optimization flag (-O / PYTHONOPTIMIZE) is forbidden.\n")
+    raise SystemExit(2)
 
 ROOT = pathlib.Path(__file__).resolve().parent
 

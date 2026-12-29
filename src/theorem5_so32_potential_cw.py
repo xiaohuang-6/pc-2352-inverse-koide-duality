@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Theorem 5: Representation-theoretic & anomaly audit of Rivero's SO(32)/SU(5)_F
 model (arXiv:2407.05397), Diophantine uniqueness of (N, k_u, k_d) = (3, 2, 3),
-exact minimal renormalizable U(3)_F Koide potential Hessian in 9D Hermitian
-matrix space, and exact 1-loop Coleman-Weinberg effective potential V_CW(theta)
-along the Brannen flat direction for PC-2352.
+and CONDITIONAL illustrations of a U(3)_F Koide-cone potential (with K = 2/3
+built directly into V(Phi)) and 1-loop Coleman-Weinberg phase tuning along the
+Brannen flat direction (reaching 10.86 deg only for tuned mu/Lambda_F = 1.5844
+with M_F = Lambda_F Phi as input, without specifying the down-quark mass coupling).
 """
 from __future__ import annotations
 
@@ -241,7 +242,12 @@ def u3_potential_hessian_and_nonpoly() -> dict[str, object]:
         "numeric_expected_evals": [float(e) for e in evals_expected],
         "non_polynomial_in_Md": True,
         "g_in_Md_sample": str(g_Md),
-        "note": "Exact global minimum sits on the Koide cone K(Phi^2)=2/3 with strictly positive transverse curvature for lam, kap > 0; Brannen angle theta is an exact tree-level flat direction!",
+        "note": (
+            "Conditional potential illustration: the Koide constraint Tr(Phi)^2 - (3/2)Tr(Phi^2) = 0 "
+            "is built directly into V(Phi) (so 2/3 is imposed, not dynamically derived), giving "
+            "strictly positive transverse curvature for lam, kap > 0 and an exact tree-level Brannen "
+            "flat direction theta; V(Phi) does not include the coupling generating down-quark masses."
+        ),
     }
 
 
@@ -358,6 +364,9 @@ def coleman_weinberg_phase_selection() -> dict[str, object]:
     mu_crit_lepton = mu_crit_of_theta(mp.mpf("12.732531") * mp.pi / 180)
     mu_crit_sd = mu_crit_of_theta(mp.acos(mp.mpf(5) * mp.sqrt(2) / 8) / 3)
 
+    mu_win_lo = min(mu_win_0, mu_win_15)
+    mu_win_hi = max(mu_win_0, mu_win_15)
+    mu_win_rel_pct = (mu_win_hi - mu_win_lo) / mu_over_lam_crit * 100
     return {
         "p4_of_theta": str(p4_th),
         "dp4_dtheta": str(dp4),
@@ -366,7 +375,8 @@ def coleman_weinberg_phase_selection() -> dict[str, object]:
         "stationary_mu_over_Lam_for_theta_10p86deg": mp.nstr(mu_over_lam_crit, 10),
         "stationary_mu_over_Lam_for_theta_e_12p73deg": mp.nstr(mu_crit_lepton, 10),
         "stationary_mu_over_Lam_for_theta_sd_9p30deg": mp.nstr(mu_crit_sd, 10),
-        "fermion_interior_window_mu_over_Lam": [mp.nstr(min(mu_win_0, mu_win_15), 8), mp.nstr(max(mu_win_0, mu_win_15), 8)],
+        "fermion_interior_window_mu_over_Lam": [mp.nstr(mu_win_lo, 8), mp.nstr(mu_win_hi, 8)],
+        "fermion_interior_window_rel_width_pct": mp.nstr(mu_win_rel_pct, 6),
         "d2V_boson_at_10p86deg": float(d2V_boson),
         "d2V_fermion_at_10p86deg": float(d2V_fermion),
         "boson_10p86_is_local_min": bool(d2V_boson > 0),
@@ -375,13 +385,14 @@ def coleman_weinberg_phase_selection() -> dict[str, object]:
         "v_cw_ferm_at_10p86_and_mu_crit": v_at_10p86,
         "v_cw_ferm_min_on_grid": min(ferm_crit_scan),
         "summary": (
-            "Crucial fermion-vs-boson dichotomy: for a heavy vector-like Dirac quark triplet "
-            "(as in the Theorem 3 inverse seesaw), V_CW^ferm(theta) has a UNIQUE GLOBAL MINIMUM in "
-            "the interior (0, 15 deg) whenever mu/Lambda_F lies in the O(1) window above; at "
-            "mu/Lambda_F = 1.5844, the unique global minimum sits exactly at theta_d^inv = 10.86 deg "
-            "(equivalently fixing a finite tree-level cubic coupling kappa_3 Tr(Phi^3) at mu=Lambda_F). "
-            "Conversely, pure bosonic heavy Higgs doublets flip the sign, making interior points global "
-            "maxima that drive theta to a degenerate (0 deg) or massless (15 deg) boundary."
+            "Conditional 1-loop CW phase illustration (NOT an untuned dynamical derivation): "
+            "taking the Koide cone as imposed by V(Phi) and M_F = Lambda_F Phi as input, a heavy "
+            "vector-like Dirac quark triplet produces an interior global minimum on (0, 15 deg) "
+            "only inside a 0.60% narrow window mu/Lambda_F in [1.5795, 1.5890], reaching the "
+            "observed theta_d^inv = 10.86 deg only when tuned to mu/Lambda_F = 1.5844 (equivalently "
+            "tuning a finite tree-level cubic coupling kappa_3 Tr(Phi^3) at mu = Lambda_F). "
+            "Pure bosonic heavy Higgs doublets flip the sign, turning interior points into maxima "
+            "that drive theta to the degenerate (0 deg) or massless (15 deg) boundary."
         ),
     }
 
@@ -393,6 +404,13 @@ def main() -> None:
 
     result = {
         "theorem": "T5_so32_potential_cw",
+        "scope_note": (
+            "Parts (b)-(c) are conditional illustrations rather than an untuned dynamical "
+            "derivation of 2/3 or the matching scale: V(Phi) builds the Koide constraint in by "
+            "hand, the 1-loop CW minimum reaches 10.86 deg only for tuned mu/Lambda_F = 1.5844 "
+            "(0.60% interior window [1.5795, 1.5890]), and no coupling generating SM down-type "
+            "quark masses from Phi is derived here."
+        ),
         "so32_rivero_2024_audit": so32,
         "u3_potential_hessian": pot,
         "coleman_weinberg_phase": cw,

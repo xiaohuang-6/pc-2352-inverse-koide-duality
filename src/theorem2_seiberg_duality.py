@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Theorem 2: Exact N=1 SQCD Seiberg/Konishi meson-inversion realization of
-the inverse Koide sum rule, exact 't Hooft anomaly matching for both N=1 SQCD
-and Cacciapaglia-Sannino (arXiv:2407.17281) Table II non-SUSY QCD duality,
-and Kahler-normalization obstruction bounds for PC-2352.
+"""Theorem 2: Conditional illustration of N=1 SQCD Seiberg/Konishi meson
+inversion (taking m = M_0 Phi^2 on the Koide cone as input; does NOT derive
+2/3 or specify the down-quark mass coupling), exact 't Hooft anomaly matching
+for both N=1 SQCD and Cacciapaglia-Sannino (arXiv:2407.17281) Table II non-SUSY
+QCD duality, and Kahler-normalization / shared-Phi obstruction bounds for PC-2352.
 """
 from __future__ import annotations
 
@@ -416,6 +417,14 @@ def main() -> None:
 
     result = {
         "theorem": "T2_seiberg_duality",
+        "scope_note": (
+            "Conditional preservation/inversion illustration and obstruction audit: takes the "
+            "electric mass matrix m = M_0 Phi^2 on the Koide cone 3 Tr(Phi^2) = 2 (Tr Phi)^2 as "
+            "input, verifies that holomorphic Seiberg/Konishi inversion maps it to <M> ~ Phi^-2 "
+            "with K^-1(<M>) = K(m) = 2/3, and quantifies anomaly matching, Kahler sensitivity "
+            "(|c| <= 0.01024), and shared-Phi phase exclusion. Does NOT dynamically derive 2/3 "
+            "or include the coupling generating SM down-type quark masses from <M>."
+        ),
         "konishi_ads": konishi,
         "seiberg_thooft_anomalies_Nc3": seiberg_anoms,
         "cacciapaglia_sannino_table2_audit": cs_anom,

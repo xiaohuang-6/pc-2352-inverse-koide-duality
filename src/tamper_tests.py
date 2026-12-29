@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adversarial tamper test suite (28 tests) for PC-2352.
+"""Adversarial tamper test suite (38 tests incl. Rev. 1 regressions) for PC-2352.
 
 Copies data/ into isolated temp directories, mutates one physical/numerical/
 algebraic invariant per test, and verifies src/audit.py (or verify.py under
@@ -44,7 +44,11 @@ def main() -> None:
         ("03_t1_P_dir_eq_P_inv", "results_t1.json", lambda o: o["symbolic"].__setitem__("P_dir_equals_P_inv", True)),
         ("04_t1_AM_GM_HM_corrupt", "results_t1.json", lambda o: o["symbolic"].__setitem__("self_dual_AM_GM_HM", ["1", "1/3", "1/4"])),
         ("05_t1_galois_pos_s_flipped", "results_t1.json", lambda o: o["symbolic"].__setitem__("galois_matches_mb_over_md_sigma", True)),
-        ("06_t1_galois_neg_s_flipped", "results_t1.json", lambda o: o["symbolic"].__setitem__("galois_matches_mb_over_md_neg_s_sigma", False)),
+        ("06_t1_galois_neg_b_flipped", "results_t1.json", lambda o: o["symbolic"].__setitem__("galois_matches_mb_over_md_neg_b_sigma", False)),
+        ("06b_t1_galois_neg_s_flipped", "results_t1.json", lambda o: o["symbolic"].__setitem__("galois_matches_mb_over_md_neg_s_sigma", True)),
+        ("06c_t1_galois_kinv_neg_s_corrupt", "results_t1.json", lambda o: o["symbolic"]["galois_Kinv_at_151p28sqrt3"].__setitem__("(+d,-s,+b)", "0.6666666666666667")),
+        ("06d_t1_cpp_kinv_neg_s_drift", "cpp_crosscheck.json", lambda o: o.__setitem__("t1_kinv_neg_s_at_151p", 0.6666666666666667)),
+        ("06e_t1_prior_11212_missing", "results_t1.json", lambda o: o["symbolic"].__setitem__("prior_work_note", "omitted")),
         ("07_t1_Kinv_perturbed", "results_t1.json", lambda o: o["pdg2026_mixed"].__setitem__("K_inv", "0.666666")),
         ("08_t1_arb_not_monotone", "results_t1.json", lambda o: o["pdg2026_mixed"]["arb_box_1sigma"].__setitem__("monotone_certified", False)),
         ("09_t1_arb_box_misses_val", "results_t1.json", lambda o: o["pdg2026_mixed"]["arb_box_1sigma"].__setitem__("tight_upper", "0.660000")),
@@ -67,6 +71,10 @@ def main() -> None:
         ("26_t5_diophantine_corrupt", "results_t5.json", lambda o: o["so32_rivero_2024_audit"].__setitem__("diophantine_unique_solution_N_ku_kd", [4, 2, 3])),
         ("27_t5_cw_ferm_not_global", "results_t5.json", lambda o: o["coleman_weinberg_phase"].__setitem__("fermion_10p86_is_global_min", False)),
         ("28_psa_non_200", "primary_sources_audit.json", lambda o: o["sources"][0].__setitem__("http_status", 404)),
+        ("29_t2_scope_note_overclaim", "results_t2.json", lambda o: o.__setitem__("scope_note", "dynamical realization")),
+        ("30_t3_scope_note_overclaim", "results_t3.json", lambda o: o.__setitem__("scope_note", "dynamical realization")),
+        ("31_t4_prior_11212_missing", "results_t4.json", lambda o: o["prior_work_comparison_11212"].__setitem__("prior_work_note", "omitted")),
+        ("32_t5_scope_note_overclaim", "results_t5.json", lambda o: o.__setitem__("scope_note", "dynamical realization")),
     ]
 
     passed = 0
@@ -88,9 +96,9 @@ def main() -> None:
         [sys.executable, "-B", str(ROOT / "verify.py")],
         capture_output=True, text=True, check=False, env=env_opt,
     )
-    opt_refused = (p_opt1.returncode != 0) and (p_opt2.returncode != 0)
-    print(f"  [{'REFUSED_OK' if opt_refused else 'MISSED_BUG'}] 29_python_minus_O (exit={p_opt1.returncode})")
-    print(f"  [{'REFUSED_OK' if opt_refused else 'MISSED_BUG'}] 30_PYTHONOPTIMIZE_1 (exit={p_opt2.returncode})")
+    opt_refused = (p_opt1.returncode == 2) and (p_opt2.returncode == 2)
+    print(f"  [{'REFUSED_OK' if opt_refused else 'MISSED_BUG'}] 37_python_minus_O (exit={p_opt1.returncode})")
+    print(f"  [{'REFUSED_OK' if opt_refused else 'MISSED_BUG'}] 38_PYTHONOPTIMIZE_1 (exit={p_opt2.returncode})")
     total = len(tests) + 2
     passed += (2 if opt_refused else 0)
     print(f"TAMPER_SUITE={passed}/{total}_REJECTED")

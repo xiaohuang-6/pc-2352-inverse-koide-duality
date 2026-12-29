@@ -151,5 +151,6 @@
       }
     ]
   },
+  "scope_note": "Conditional transfer illustrations and FCNC/stability bounds: both the CS-18H heavy-Higgs decoupling (M_i = Lambda_S Phi_i) and the 9x9 Dirac inverse seesaw (M_F = Lambda_F Phi, flavor-universal m_L, m_R, mu_S tuned to m_b) take Phi on the Koide cone as input. They classify which power p = 2 transfers K(Phi^2) = 2/3 to K^-1(m_d) = 2/3 and quantify portal/threshold/FCNC constraints, without deriving 2/3, the matching scales, or the flavor-basis alignment dynamically.",
   "theorem": "T3_multi_higgs_seesaw"
 }

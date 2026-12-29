@@ -10,6 +10,7 @@
       "1.5795194",
       "1.5889507"
     ],
+    "fermion_interior_window_rel_width_pct": "0.595256",
     "fundamental_domain_deg": "[0, 15)",
     "p4_of_theta": "(sqrt(2)*sin(theta + pi/6) - 1)**4 + (sqrt(2)*cos(theta) + 1)**4 + (sqrt(2)*cos(theta + pi/3) - 1)**4",
     "scans": {
@@ -81,10 +82,11 @@
     "stationary_mu_over_Lam_for_theta_10p86deg": "1.584419311",
     "stationary_mu_over_Lam_for_theta_e_12p73deg": "1.586274976",
     "stationary_mu_over_Lam_for_theta_sd_9p30deg": "1.583103248",
-    "summary": "Crucial fermion-vs-boson dichotomy: for a heavy vector-like Dirac quark triplet (as in the Theorem 3 inverse seesaw), V_CW^ferm(theta) has a UNIQUE GLOBAL MINIMUM in the interior (0, 15 deg) whenever mu/Lambda_F lies in the O(1) window above; at mu/Lambda_F = 1.5844, the unique global minimum sits exactly at theta_d^inv = 10.86 deg (equivalently fixing a finite tree-level cubic coupling kappa_3 Tr(Phi^3) at mu=Lambda_F). Conversely, pure bosonic heavy Higgs doublets flip the sign, making interior points global maxima that drive theta to a degenerate (0 deg) or massless (15 deg) boundary.",
+    "summary": "Conditional 1-loop CW phase illustration (NOT an untuned dynamical derivation): taking the Koide cone as imposed by V(Phi) and M_F = Lambda_F Phi as input, a heavy vector-like Dirac quark triplet produces an interior global minimum on (0, 15 deg) only inside a 0.60% narrow window mu/Lambda_F in [1.5795, 1.5890], reaching the observed theta_d^inv = 10.86 deg only when tuned to mu/Lambda_F = 1.5844 (equivalently tuning a finite tree-level cubic coupling kappa_3 Tr(Phi^3) at mu = Lambda_F). Pure bosonic heavy Higgs doublets flip the sign, turning interior points into maxima that drive theta to the degenerate (0 deg) or massless (15 deg) boundary.",
     "v_cw_ferm_at_10p86_and_mu_crit": 22.409652108277466,
     "v_cw_ferm_min_on_grid": 22.40965213749237
   },
+  "scope_note": "Parts (b)-(c) are conditional illustrations rather than an untuned dynamical derivation of 2/3 or the matching scale: V(Phi) builds the Koide constraint in by hand, the 1-loop CW minimum reaches 10.86 deg only for tuned mu/Lambda_F = 1.5844 (0.60% interior window [1.5795, 1.5890]), and no coupling generating SM down-type quark masses from Phi is derived here.",
   "so32_rivero_2024_audit": {
     "branching_dim_sum": 496,
     "charges_verified": {
@@ -215,7 +217,7 @@
     "grad_h_norm_sq": "4*v**2",
     "gradient_zero_all_theta": true,
     "non_polynomial_in_Md": true,
-    "note": "Exact global minimum sits on the Koide cone K(Phi^2)=2/3 with strictly positive transverse curvature for lam, kap > 0; Brannen angle theta is an exact tree-level flat direction!",
+    "note": "Conditional potential illustration: the Koide constraint Tr(Phi)^2 - (3/2)Tr(Phi^2) = 0 is built directly into V(Phi) (so 2/3 is imposed, not dynamically derived), giving strictly positive transverse curvature for lam, kap > 0 and an exact tree-level Brannen flat direction theta; V(Phi) does not include the coupling generating down-quark masses.",
     "numeric_check_evals": [
       -3.848212958088335e-15,
       8.750000000000004,

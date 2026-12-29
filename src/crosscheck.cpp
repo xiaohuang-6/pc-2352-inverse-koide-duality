@@ -143,8 +143,8 @@ SMState sm_rhs(const SMState& s) {
             + 6.0 * lam * lam - 108.0 * g32 * g32 - 5.75 * g22 * g22 - (127.0 / 600.0) * g12 * g12
             + 9.0 * g32 * g22 + (31.0 / 15.0) * g32 * g12 - 1.35 * g22 * g12);
     double fyd = l1 * (3.0 * yt2 + 3.0 * yb2 + ytau2 - 8.0 * g32 - 2.25 * g22 - 0.25 * g12)
-        + l2 * (yt2 * (-6.75 * yt2 + 1.5 * yb2 - 6.75 * ytau2 + 20.0 * g32 + 5.625 * g22 + 2.125 * g12)
-            + yb2 * (-6.75 * yb2 - 6.75 * ytau2 + 20.0 * g32 + 5.625 * g22 + 0.625 * g12)
+        + l2 * (yt2 * (-6.75 * yt2 + 1.5 * yb2 + 20.0 * g32 + 5.625 * g22 + 2.125 * g12)
+            + yb2 * (-6.75 * yb2 + 20.0 * g32 + 5.625 * g22 + 0.625 * g12)
             + ytau2 * (-2.25 * ytau2 + 1.875 * g22 + 1.875 * g12)
             + 6.0 * lam * lam - 108.0 * g32 * g32 - 5.75 * g22 * g22 - (127.0 / 600.0) * g12 * g12
             + 9.0 * g32 * g22 + (31.0 / 15.0) * g32 * g12 - 1.35 * g22 * g12);
@@ -290,7 +290,14 @@ int main(int argc, char** argv) {
     double th_e_deg = brannen_abs_deg(0.51099895069, 105.6583755, 1776.93246513409, false);
     double th_d_deg = brannen_abs_deg(4.70, 92.9, 4186.0, true);
     double galois_pos = 159.0 + 96.0 * std::sqrt(3.0) + 24.0 * std::sqrt(25.0 + 16.0 * std::sqrt(3.0)) + 12.0 * std::sqrt(75.0 + 48.0 * std::sqrt(3.0));
-    double galois_neg = 151.0 + 28.0 * std::sqrt(3.0);
+    double galois_neg_b = 151.0 + 28.0 * std::sqrt(3.0);
+    double mb_g = 16.0 + 8.0 * std::sqrt(3.0), ms_g = 1.0, md_g = mb_g / galois_neg_b;
+    auto kinv_signed = [&](double sd, double ss, double sb) {
+        double denom = sd / std::sqrt(md_g) + ss / std::sqrt(ms_g) + sb / std::sqrt(mb_g);
+        return (1.0 / md_g + 1.0 / ms_g + 1.0 / mb_g) / (denom * denom);
+    };
+    double kinv_neg_b_151p = kinv_signed(1.0, 1.0, -1.0);
+    double kinv_neg_s_151p = kinv_signed(1.0, -1.0, 1.0);
 
     // T2: Exact rational anomalies (integer scaled to avoid fractions!) for Seiberg Nc=3,Nf=6 & CS Table II
     // 2*SU(6)_L^2 U(1)_R: elec = 3*2*(1/2)*(-1/2) -> *1 => -3; mag = 3*(-1/2) + 6*(+1/2)*(0) = -3/2? Wait:
@@ -396,7 +403,9 @@ int main(int argc, char** argv) {
        << "  \"t1_theta_e_deg\": " << th_e_deg << ",\n"
        << "  \"t1_theta_d_inv_deg\": " << th_d_deg << ",\n"
        << "  \"t1_galois_pos_s\": " << galois_pos << ",\n"
-       << "  \"t1_galois_neg_s\": " << galois_neg << ",\n"
+       << "  \"t1_galois_neg_b\": " << galois_neg_b << ",\n"
+       << "  \"t1_kinv_neg_b_at_151p\": " << kinv_neg_b_151p << ",\n"
+       << "  \"t1_kinv_neg_s_at_151p\": " << kinv_neg_s_151p << ",\n"
        << "  \"t2_seiberg_suL2R_diff\": " << seiberg_4_suL2R_diff << ",\n"
        << "  \"t2_cs_sm_su2_Y_x6\": " << cs_sm_su2_Y_x6 << ",\n"
        << "  \"t2_cs_sm_su3_Y_x6\": " << cs_sm_su3_Y_x6 << ",\n"

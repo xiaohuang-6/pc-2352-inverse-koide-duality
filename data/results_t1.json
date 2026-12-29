@@ -88,17 +88,24 @@
     "P_inv_degree": 8,
     "P_inv_in_e1e2e3": "m1**4*m2**4 - 28*m1**4*m2**3*m3 + 198*m1**4*m2**2*m3**2 - 28*m1**4*m2*m3**3 + m1**4*m3**4 - 28*m1**3*m2**4*m3 - 1172*m1**3*m2**3*m3**2 - 1172*m1**3*m2**2*m3**3 - 28*m1**3*m2*m3**4 + 198*m1**2*m2**4*m3**2 - 1172*m1**2*m2**3*m3**3 + 198*m1**2*m2**2*m3**4 - 28*m1*m2**4*m3**3 - 28*m1*m2**3*m3**4 + m2**4*m3**4",
     "P_inv_is_irreducible_QQ": true,
+    "galois_Kinv_at_151p28sqrt3": {
+      "(+d,+s,+b)": "0.5434352744083643",
+      "(+d,+s,-b)": "0.6666666666666667",
+      "(+d,-s,+b)": "2.468415933672888",
+      "(-d,+s,+b)": "3.925627532181184"
+    },
     "galois_chain_mb_over_md_dcb_num": [
       102.50257738807143
     ],
-    "galois_chain_mb_over_md_neg_s_num": [
+    "galois_chain_mb_over_md_neg_b_num": [
       199.49742261192856,
       13.928203230275509
     ],
-    "galois_chain_mb_over_md_neg_s_sols": [
+    "galois_chain_mb_over_md_neg_b_sols": [
       "28*sqrt(3) + 151",
       "4*sqrt(3) + 7"
     ],
+    "galois_chain_mb_over_md_neg_s_pos_qd_sols": [],
     "galois_chain_mb_over_md_pos_s_num": [
       650.4292219030025,
       0.12453315022196129
@@ -112,12 +119,14 @@
     "galois_chain_mt_over_mc_sols": [
       "151 - 28*sqrt(3)"
     ],
-    "galois_matches_mb_over_md_neg_s_sigma": true,
+    "galois_matches_mb_over_md_neg_b_sigma": true,
+    "galois_matches_mb_over_md_neg_s_sigma": false,
     "galois_matches_mb_over_md_sigma": false,
     "galois_matches_mb_over_md_unsigma": false,
     "galois_matches_mt_over_mc": true,
     "galois_rivero_eq7_151_minus_28sqrt3": "102.502577388071",
     "galois_rivero_eq7_sigma_151_plus_28sqrt3": "199.497422611929",
+    "prior_work_note": "Accepted #11212 (PC-163) already established the self-dual geometric progression (theta_sd=9.295189 deg, r^2=(23+5*sqrt(21))/2) and the Eq. (7) wrong-sign branch (151+/-28*sqrt(3), positive-branch 650.4292). New in Theorem 1 here: explicit irreducible degree-4 P_dir and Cremona-dual degree-8 P_inv polynomials over Q, 90% CL->1sigma rescaled PDG 2026 Arb enclosure and charges/q*/theta_d^inv, nested-radical closed form for 650.4292, and explicit (d,-s,+b) ~ 2.4684 sign-audit regression check (Rev. 1 fix for (d,+s,-b)).",
     "self_dual_AM_GM_HM": [
       "1",
       "1/2",

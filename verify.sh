@@ -5,7 +5,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 
 if [[ -n "${PYTHONOPTIMIZE:-}" ]]; then
   echo "REFUSED: PYTHONOPTIMIZE is set" >&2
-  exit 1
+  exit 2
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
